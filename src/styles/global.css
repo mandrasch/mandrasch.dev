@@ -299,6 +299,39 @@
   }
 }
 
+/* ═══ WordPress media alignment (imported blocks) ═══ */
+
+/* The WordPress import keeps .aligncenter on 22 posts, but the class ships
+   with no CSS, so those images render flush left. The img is display:block
+   (prose-img), so auto inline margins are what centres it. */
+.prose :where(img.aligncenter),
+.prose :where(.aligncenter img) {
+  display: block;
+  margin-inline: auto;
+}
+
+.prose :where(.aligncenter figcaption) {
+  text-align: center;
+}
+
+/* Many imported figures wrap the img in <a>. A block-level image inside an
+   inline anchor produces an anonymous block that escapes the figure box once
+   the figure is widened (the breakout below), shifting the image sideways. */
+.prose :where(figure > a) {
+  display: block;
+}
+
+.prose :where(figure img) {
+  display: block;
+  margin-inline: auto;
+}
+
+/* Legacy WP caption markup carries an inline fixed width (e.g. 794px) that
+   overflows narrow columns. Let the rail decide instead. */
+.prose :where(figure.wp-caption) {
+  width: auto !important;
+}
+
 /* Pages that don't add prose-headings:font-heading keep editorial headings. */
 .prose :where(h1, h2, h3, h4) {
   font-family: var(--aw-font-heading);
