@@ -13,6 +13,7 @@
   --color-heading: var(--aw-color-text-heading);
 
   --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-heading: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -258,6 +259,28 @@
 }
 .prose blockquote cite::before {
   content: '\2013\00a0'; /* en dash + non-breaking space */
+}
+
+/* ═══ Long-form body type (Source Serif 4, 19px) ═══ */
+
+/* Unlayered on purpose: this has to win over `dark:prose-invert` and the
+   `prose-*` utilities without !important. 19px at the 672px column gives
+   ~52–67 characters per line (Baymard 50–75, WCAG 1.4.8 ≤80). */
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+  letter-spacing: normal; /* body sets tracking-tight; undo it for prose */
+  color: var(--aw-color-text-default);
+}
+
+.prose :where(strong, b) {
+  color: var(--aw-color-text-heading);
+}
+
+/* Pages that don't add prose-headings:font-heading keep editorial headings. */
+.prose :where(h1, h2, h3, h4) {
+  font-family: var(--aw-font-heading);
 }
 
 /* ═══ View Transitions (ClientRouter) ═══ */
