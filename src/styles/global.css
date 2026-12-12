@@ -13,6 +13,7 @@
   --color-heading: var(--aw-color-text-heading);
 
   --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-heading: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -258,6 +259,82 @@
 }
 .prose blockquote cite::before {
   content: '\2013\00a0'; /* en dash + non-breaking space */
+}
+
+/* ═══ Long-form body type (Source Serif 4) ═══ */
+
+/* Unlayered on purpose: this has to win over `dark:prose-invert` and the
+   `prose-*` utilities without !important.
+   Sizes are paired with the `max-w-3xl` content rail (768px → 704px of text)
+   so the measure stays at ~70–74 characters per line: Baymard 50–75,
+   WCAG 1.4.8 ≤80, Butterick 45–90. */
+.prose {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  letter-spacing: normal; /* body sets tracking-tight; undo it for prose */
+  color: var(--aw-color-text-default);
+  /* Tailwind Typography caps prose at 65ch, which is font-dependent (~688px
+     here). The content rail (`max-w-3xl`) already sets the measure. */
+  max-width: 100%;
+}
+
+@media (width >= 48rem) {
+  .prose {
+    font-size: 1.25rem; /* 20px once the column has room */
+  }
+}
+
+.prose :where(strong, b) {
+  color: var(--aw-color-text-heading);
+}
+
+/* Media may use more room than the text measure on wide screens without
+   changing the line length (no template change needed). */
+@media (width >= 80rem) {
+  .prose :where(figure, table, pre) {
+    width: calc(100% + 8rem);
+    max-width: none;
+    margin-inline: -4rem;
+  }
+}
+
+/* ═══ WordPress media alignment (imported blocks) ═══ */
+
+/* The WordPress import keeps .aligncenter on 22 posts, but the class ships
+   with no CSS, so those images render flush left. The img is display:block
+   (prose-img), so auto inline margins are what centres it. */
+.prose :where(img.aligncenter),
+.prose :where(.aligncenter img) {
+  display: block;
+  margin-inline: auto;
+}
+
+.prose :where(.aligncenter figcaption) {
+  text-align: center;
+}
+
+/* Many imported figures wrap the img in <a>. A block-level image inside an
+   inline anchor produces an anonymous block that escapes the figure box once
+   the figure is widened (the breakout below), shifting the image sideways. */
+.prose :where(figure > a) {
+  display: block;
+}
+
+.prose :where(figure img) {
+  display: block;
+  margin-inline: auto;
+}
+
+/* Legacy WP caption markup carries an inline fixed width (e.g. 794px) that
+   overflows narrow columns. Let the rail decide instead. */
+.prose :where(figure.wp-caption) {
+  width: auto !important;
+}
+
+/* Pages that don't add prose-headings:font-heading keep editorial headings. */
+.prose :where(h1, h2, h3, h4) {
+  font-family: var(--aw-font-heading);
 }
 
 /* ═══ View Transitions (ClientRouter) ═══ */
