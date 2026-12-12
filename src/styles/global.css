@@ -261,21 +261,42 @@
   content: '\2013\00a0'; /* en dash + non-breaking space */
 }
 
-/* ═══ Long-form body type (Source Serif 4, 19px) ═══ */
+/* ═══ Long-form body type (Source Serif 4) ═══ */
 
 /* Unlayered on purpose: this has to win over `dark:prose-invert` and the
-   `prose-*` utilities without !important. 19px at the 672px column gives
-   ~52–67 characters per line (Baymard 50–75, WCAG 1.4.8 ≤80). */
+   `prose-*` utilities without !important.
+   Sizes are paired with the `max-w-3xl` content rail (768px → 704px of text)
+   so the measure stays at ~70–74 characters per line: Baymard 50–75,
+   WCAG 1.4.8 ≤80, Butterick 45–90. */
 .prose {
   font-family: var(--font-body);
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.75;
   letter-spacing: normal; /* body sets tracking-tight; undo it for prose */
   color: var(--aw-color-text-default);
+  /* Tailwind Typography caps prose at 65ch, which is font-dependent (~688px
+     here). The content rail (`max-w-3xl`) already sets the measure. */
+  max-width: 100%;
+}
+
+@media (width >= 48rem) {
+  .prose {
+    font-size: 1.25rem; /* 20px once the column has room */
+  }
 }
 
 .prose :where(strong, b) {
   color: var(--aw-color-text-heading);
+}
+
+/* Media may use more room than the text measure on wide screens without
+   changing the line length (no template change needed). */
+@media (width >= 80rem) {
+  .prose :where(figure, table, pre) {
+    width: calc(100% + 8rem);
+    max-width: none;
+    margin-inline: -4rem;
+  }
 }
 
 /* Pages that don't add prose-headings:font-heading keep editorial headings. */
